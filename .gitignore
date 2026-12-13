@@ -2,6 +2,7 @@ docker-artifacts
 _build
 *~
 .*
+!/.github
 *.o
 *.bak
 *.swp
