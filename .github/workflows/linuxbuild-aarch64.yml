@@ -27,7 +27,8 @@ jobs:
         name: ddb-static-deps-aarch64-latest.tar.bz2
         path: _build/ddb-static-deps-aarch64-latest.tar.bz2
         if-no-files-found: error
-    - name: Upload to sf.net
-      env:
-          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
-      run: TRAVIS_OS_NAME=linux travis/upload.sh
+# Temporarily disabled, since srf service is down
+#    - name: Upload to sf.net
+#      env:
+#          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+#      run: TRAVIS_OS_NAME=linux travis/upload.sh
