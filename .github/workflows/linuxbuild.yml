@@ -13,7 +13,7 @@ jobs:
         DEBIAN_FRONTEND: noninteractive
       run: |
         apt-get -qq update
-        apt-get install -y -qq --allow-unauthenticated autopoint automake autoconf intltool libc6-dev yasm libglib2.0-bin perl wget g++-multilib zip bzip2 make libtool pkg-config cmake libglib2.0-dev libexpat-dev autogen texinfo clang libkqueue-dev openssh-client rsync python
+        apt-get install -y -qq --allow-unauthenticated autopoint automake autoconf intltool libc6-dev yasm libglib2.0-bin perl wget g++-multilib zip bzip2 make libtool pkg-config cmake libglib2.0-dev libexpat-dev autogen texinfo clang libkqueue-dev openssh-client rsync python curl zstd xz-utils binutils
     - name: Checkout for Linux
       uses: actions/checkout@v1
       with:

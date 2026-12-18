@@ -14,7 +14,7 @@ jobs:
         TZ: Etc/UTC
       run: |
         apt-get -qq update
-        apt-get install -y -qq --allow-unauthenticated software-properties-common autopoint automake autoconf intltool libc6-dev yasm libglib2.0-bin perl wget zip bzip2 make libtool pkg-config cmake libglib2.0-dev libexpat-dev autogen gcc g++ clang libstdc++-9-dev bsdmainutils openssh-client rsync python texinfo
+        apt-get install -y -qq --allow-unauthenticated software-properties-common autopoint automake autoconf intltool libc6-dev yasm libglib2.0-bin perl wget zip bzip2 make libtool pkg-config cmake libglib2.0-dev libexpat-dev autogen gcc g++ clang libstdc++-9-dev bsdmainutils openssh-client rsync python texinfo curl zstd xz-utils binutils
     - name: Checkout for Linux
       uses: actions/checkout@v1
       with:
