@@ -92,16 +92,37 @@ download_pkg libpangoxft-1.0-0
 
 # --- extract ---
 
+TRIPLET="x86_64-linux-gnu"
+STAGE=".stage"
+
+rm -rf "$STAGE" include lib
+mkdir -p "$STAGE"
+
 for i in *.deb; do
     ar x "$i"
 
     if [ -f data.tar.xz ]; then
-        tar xf data.tar.xz
+        tar -C "$STAGE" -xf data.tar.xz
         rm data.tar.xz
     elif [ -f data.tar.zst ]; then
-        tar --use-compress-program=unzstd -xf data.tar.zst
+        tar -C "$STAGE" --use-compress-program=unzstd -xf data.tar.zst
         rm data.tar.zst
     fi
 
     rm -f debian-binary control.tar.* || true
 done
+
+# --- keep only include and lib, flattened like gtk-3.10.8 ---
+
+mkdir -p include lib
+cp -a "$STAGE/usr/include/." include/
+cp -a "$STAGE/usr/lib/." lib/
+
+for d in include lib; do
+    if [ -d "$d/$TRIPLET" ]; then
+        cp -a "$d/$TRIPLET/." "$d/"
+        rm -rf "$d/$TRIPLET"
+    fi
+done
+
+rm -rf "$STAGE"
