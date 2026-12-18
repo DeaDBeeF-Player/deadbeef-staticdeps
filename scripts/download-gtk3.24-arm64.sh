@@ -90,6 +90,15 @@ download_pkg libatk-bridge2.0-dev
 download_pkg libcairo-script-interpreter2
 download_pkg libpangoxft-1.0-0
 
+download_pkg libharfbuzz0b
+download_pkg libharfbuzz-dev
+download_pkg libharfbuzz-gobject0
+download_pkg libharfbuzz-icu0
+download_pkg libharfbuzz-subset0
+download_pkg libharfbuzz-cairo0
+download_pkg libgraphite2-3
+download_pkg libgraphite2-dev
+
 # --- extract ---
 
 TRIPLET="aarch64-linux-gnu"
