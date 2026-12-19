@@ -1,13 +1,16 @@
 #!/bin/sh
 set -e
 
-DIST="questing"
+# Ubuntu 20.04: the oldest release we support. Newer headers and libs need
+# a newer GLib and glibc at run time.
+DIST="focal"
 ARCH="arm64"
 
 GTK_VERSION="3.24"
-BASE_DIR="lib-arm64/gtk-${GTK_VERSION}"
-mkdir -p "${BASE_DIR}"
-cd "${BASE_DIR}"
+OUT_DIR="$(pwd)/lib-arm64/gtk-${GTK_VERSION}"
+DL_DIR="lib-arm64/.debs/gtk-${GTK_VERSION}-${DIST}"
+mkdir -p "${DL_DIR}"
+cd "${DL_DIR}"
 
 BASE_URL="http://ports.ubuntu.com/ubuntu-ports"
 PKG_INDEX="Packages.gz"
@@ -54,23 +57,22 @@ download_pkg() {
 
 # --- packages (same list you had) ---
 
-download_pkg libgtk-3-0t64
+download_pkg libgtk-3-0
 download_pkg libgtk-3-dev
 
-download_pkg libatk1.0-0t64
+download_pkg libatk1.0-0
 download_pkg libatk1.0-dev
 
 download_pkg libcairo2
 download_pkg libcairo2-dev
 download_pkg libcairo-gobject2
 
-download_pkg libgdk-pixbuf-2.0-0
-download_pkg libgdk-pixbuf-2.0-dev
+download_pkg libgdk-pixbuf2.0-0
+download_pkg libgdk-pixbuf2.0-dev
 
-download_pkg libglib2.0-0t64
+download_pkg libglib2.0-0
 download_pkg libglib2.0-dev
 
-download_pkg libgio-2.0-dev
 download_pkg libglib2.0-bin
 download_pkg libglib2.0-dev-bin
 
@@ -81,10 +83,10 @@ download_pkg libpango1.0-dev
 
 download_pkg libfreetype6
 
-download_pkg libffi8
+download_pkg libffi7
 download_pkg libffi-dev
 
-download_pkg libatk-bridge2.0-0t64
+download_pkg libatk-bridge2.0-0
 download_pkg libatk-bridge2.0-dev
 
 download_pkg libcairo-script-interpreter2
@@ -94,8 +96,6 @@ download_pkg libharfbuzz0b
 download_pkg libharfbuzz-dev
 download_pkg libharfbuzz-gobject0
 download_pkg libharfbuzz-icu0
-download_pkg libharfbuzz-subset0
-download_pkg libharfbuzz-cairo0
 download_pkg libgraphite2-3
 download_pkg libgraphite2-dev
 
@@ -104,7 +104,7 @@ download_pkg libgraphite2-dev
 TRIPLET="aarch64-linux-gnu"
 STAGE=".stage"
 
-rm -rf "$STAGE" include lib
+rm -rf "$STAGE" "$OUT_DIR"
 mkdir -p "$STAGE"
 
 for i in *.deb; do
@@ -123,11 +123,11 @@ done
 
 # --- keep only include and lib, flattened like gtk-3.10.8 ---
 
-mkdir -p include lib
-cp -a "$STAGE/usr/include/." include/
-cp -a "$STAGE/usr/lib/." lib/
+mkdir -p "$OUT_DIR/include" "$OUT_DIR/lib"
+cp -a "$STAGE/usr/include/." "$OUT_DIR/include/"
+cp -a "$STAGE/usr/lib/." "$OUT_DIR/lib/"
 
-for d in include lib; do
+for d in "$OUT_DIR/include" "$OUT_DIR/lib"; do
     if [ -d "$d/$TRIPLET" ]; then
         cp -a "$d/$TRIPLET/." "$d/"
         rm -rf "$d/$TRIPLET"

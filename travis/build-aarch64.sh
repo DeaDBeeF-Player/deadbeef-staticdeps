@@ -30,8 +30,6 @@ case "$TRAVIS_OS_NAME" in
         echo "Fetching GTK 3.24"
         ./scripts/download-gtk3.24-arm64.sh
         cp -r lib-arm64/gtk-3.24 _build/lib-aarch64/
-        rm -f _build/lib-aarch64/gtk-3.24/*.deb _build/lib-aarch64/gtk-3.24/Packages.gz
-
         echo --------------------
         echo -e "\033[0;32mbuild_all.sh\033[37;0m"
         echo --------------------
