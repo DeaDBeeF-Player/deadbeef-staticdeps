@@ -2,6 +2,8 @@
 
 if [[ "$ARCH" == "aarch64" ]]; then
     OPT="--disable-asm"
+elif [[ "$ARCH" == "x86_64" || "$ARCH" == "i686" ]]; then
+    OPT=""
 else
     echo "Invalid arch: $ARCH"
     OPT=""
@@ -36,7 +38,6 @@ fi
     --enable-decoder=dsd_lsbf --enable-decoder=dsd_lsbf_planar \
     --enable-decoder=dsd_msbf --enable-decoder=dsd_msbf_planar \
     --enable-demuxer=dsf --enable-demuxer=iff \
-    --enable-libopencore-amrnb --enable-libopencore-amrwb \
     --enable-version3 --disable-mmx \
     $OPT \
     --enable-protocol=file\
